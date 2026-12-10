@@ -22,8 +22,8 @@
 
 | VLAN         | Имя                  | Назначенный интерфейс    |
 |-------------:|:---------------------|-------------------------:|
-| 10           | Управление           | S1: VLAN 10              |
-| 10           | Управление           | S2: VLAN 10              |
+| 10           | Manager              | S1: VLAN 10              |
+| 10           | Manager              | S2: VLAN 10              |
 | 20           | Sales                | S1: e0/0                 |
 | 30           | Operations           | S2: e0/2                 |
 | 999          | Parking_Lot          | S1: e0/3                 |
@@ -271,5 +271,77 @@ S2#copy running-config startup-config
 Destination filename [startup-config]?
 Building configuration...
 Compressed configuration from 884 bytes to 646 bytes[OK]
+S2#
+~~~
+
+## Создание сетей VLAN и назначение портов коммутатора
+### Создайте сети VLAN на коммутаторах
+#### S1
+~~~
+User Access Verification
+
+Password:
+S1>en
+Password:
+S1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S1(config)#
+S1(config)#
+S1(config)#VLA
+S1(config)#v
+S1(config)#v?
+vines  virtual-profile  virtual-template  vlan
+vrf    vtp              vty-async
+
+S1(config)#vl
+S1(config)#vlan 10
+S1(config-vlan)#na
+S1(config-vlan)#name P#P?
+LINE    <cr>
+
+S1(config-vlan)#name P#PQ^@
+S1(config-vlan)#na
+S1(config-vlan)#name manager
+S1(config-vlan)#vl
+S1(config-vlan)#vla
+S1(config-vlan)#vlan 20
+S1(config-vlan)#na
+S1(config-vlan)#name Sales
+S1(config-vlan)#vlan 999
+S1(config-vlan)#na
+S1(config-vlan)#name Parking_Lot
+S1(config-vlan)#
+~~~
+#### S2
+~~~
+ WARNING: Unauthorized access is prohibited!
+
+User Access Verification
+
+Password:
+S2>en
+Password:
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#vla
+S2(config)#vlan 10
+S2(config-vlan)#na
+S2(config-vlan)#name Manager
+S2(config-vlan)#vla 30
+S2(config-vlan)#na Operations
+S2(config-vlan)#vla 999
+S2(config-vlan)#na Parking_Lot
+S2(config-vlan)#
+S2(config-vlan)#
+S2(config-vlan)#
+S2(config-vlan)#end
+S2#wr
+*Dec 10 10:34:42.755: %SYS-5-CONFIG_I: Configured from console by console
+S2#wr mem
+Building configuration...
+Compressed configuration from 891 bytes to 651 bytes[OK]
+S2#wr mem
+Building configuration...
+Compressed configuration from 891 bytes to 651 bytes[OK]
 S2#
 ~~~
