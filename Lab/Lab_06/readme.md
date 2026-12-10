@@ -47,3 +47,229 @@
 
 ### Настройте базовые параметры для маршрутизатора
 
+~~~
+Router>
+Router>en
+Router#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Router(config)#hos
+Router(config)#hostname R1
+R1(config)#no ip dom
+R1(config)#no ip domain-loo
+R1(config)#no ip domain-lookup
+R1(config)#en
+R1(config)#ena
+R1(config)#enable sec
+R1(config)#enable secret class
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#li
+R1(config)#lin
+R1(config)#line co
+R1(config)#line console 0
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#loggi
+R1(config-line)#logging s
+R1(config-line)#logging synchronous
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#pas
+R1(config-line)#password cisco
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#logi
+R1(config-line)#login
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#se
+R1(config-line)#ser
+R1(config-line)#ser?
+% Unrecognized command
+R1(config-line)#exit
+R1(config)#sr
+R1(config)#se
+R1(config)#set
+R1(config)#ser
+R1(config)#service pa
+R1(config)#service pass
+R1(config)#service password-encryption
+R1(config)#banner motd # WARNING: Unauthorized access is prohibited! #
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#do sh cloc
+R1(config)#do sh clock
+*10:14:53.339 UTC Thu Dec 10 2026
+R1(config)#cl
+R1(config)#clo
+R1(config)#clock ti
+R1(config)#clock timezone MSC 3
+R1(config)#do sh clock
+*Dec 10 10:15:05.376: %SYS-6-CLOCKUPDATE: System clock has been updated from 10:15:05 UTC Thu Dec 10 2026 to 13:15:05 MSC Thu Dec 10 2026, configured from console by console.
+R1(config)#do sh clock
+*13:15:07.101 MSC Thu Dec 10 2026
+R1(config)#wr mem
+            ^
+% Invalid input detected at '^' marker.
+
+R1(config)#end
+R1#wr ,e
+*Dec 10 10:15:26.421: %SYS-5-CONFIG_I: Configured from console by console
+R1#wr mem
+Building configuration...
+[OK]
+~~~
+
+
+### Настройте базовые параметры каждого коммутатора
+#### S1:
+~~~
+Switch>en
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#
+Switch(config)#
+Switch(config)#
+Switch(config)#host
+Switch(config)#hostname S1
+S1(config)#no i
+S1(config)#no ip
+S1(config)#no ip do?
+domain  domain-list  domain-lookup  domain-name
+
+S1(config)#no ip domain0lo
+S1(config)#no ip domain-l
+S1(config)#no ip domain-lo
+S1(config)#no ip domain-lookup
+S1(config)#enable secret class
+S1(config)#lin
+S1(config)#line co
+S1(config)#line console 0
+S1(config-line)#logg
+S1(config-line)#logging
+S1(config-line)#logging ?
+  synchronous  Synchronized message output
+
+S1(config-line)#logging s
+S1(config-line)#logging synchronous
+S1(config-line)#pass
+S1(config-line)#password cisco
+S1(config-line)#login
+S1(config-line)#ser
+S1(config-line)#serv
+S1(config-line)#serv?
+% Unrecognized command
+S1(config-line)#exit
+S1(config)#se
+S1(config)#service pas
+S1(config)#service password-encryption
+S1(config)#
+S1(config)#
+S1(config)#
+S1(config)#
+S1(config)#
+S1(config)#banner motd # WARNING: Unauthorized access is prohibited! #
+S1(config)#end
+S1#wr
+*Dec 10 10:03:55.795: %SYS-5-CONFIG_I: Configured from console by console
+S1#wr mem
+S1#show clock
+*13:08:01.555 MSK Thu Dec 10 2026
+~~~
+#### S2:
+~~~
+Switch>en
+Switch#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+Switch(config)#
+Switch(config)#
+Switch(config)#
+Switch(config)#
+Switch(config)#hos
+Switch(config)#hostname S2
+S2(config)#no ip do
+S2(config)#no ip domain_lo
+S2(config)#no ip domain-loo
+S2(config)#no ip domain-lookup
+S2(config)#en
+S2(config)#ena
+S2(config)#enable se
+S2(config)#enable secret class
+S2(config)#line c
+S2(config)#line console 0
+S2(config-line)#logg
+S2(config-line)#logging
+% Incomplete command.
+
+S2(config-line)#logging ?
+  synchronous  Synchronized message output
+
+S2(config-line)#logging s
+S2(config-line)#logging synchronous
+S2(config-line)#
+S2(config-line)#
+S2(config-line)#
+S2(config-line)#pas
+S2(config-line)#password cisco
+S2(config-line)#
+S2(config-line)#
+S2(config-line)#log
+S2(config-line)#logi
+S2(config-line)#login
+S2(config-line)#exit
+S2(config)#se
+S2(config)#service pa
+S2(config)#service pas
+S2(config)#service password-encryption
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#
+S2(config)#
+S2(config)#
+S2(config)#
+*Dec 10 10:19:28.440: %SYS-5-CONFIG_I: Configured from console by console
+S2#
+S2#
+S2#
+S2#
+S2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+S2(config)#banner motd # WARNING: Unauthorized access is prohibited! #
+S2(config)#
+S2(config)#
+S2(config)#
+S2(config)#sho
+S2(config)#do sh clo
+S2(config)#do sh clock
+*10:19:52.049 UTC Thu Dec 10 2026
+S2(config)#clo
+S2(config)#clock tim
+S2(config)#clock timezone MSK 3
+S2(config)#do sh clock
+*Dec 10 10:20:05.114: %SYS-6-CLOCKUPDATE: System clock has been updated from 10:20:05 UTC Thu Dec 10 2026 to 13:20:05 MSK Thu Dec 10 2026, configured from console by console.
+S2(config)#do sh clock
+*13:20:07.139 MSK Thu Dec 10 2026
+S2(config)#end
+S2#
+S2#
+S2#
+*Dec 10 10:20:11.804: %SYS-5-CONFIG_I: Configured from console by console
+S2#wr mem
+Building configuration...
+Compressed configuration from 884 bytes to 646 bytes[OK]
+S2#cop
+S2#copy ru
+S2#copy running-config s
+S2#copy running-config sh
+S2#copy running-config st
+S2#copy running-config startup-config
+Destination filename [startup-config]?
+Building configuration...
+Compressed configuration from 884 bytes to 646 bytes[OK]
+S2#
+~~~
