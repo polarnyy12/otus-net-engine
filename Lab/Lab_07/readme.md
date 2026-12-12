@@ -618,6 +618,7 @@ Fa0/4            Desg FWD 19        128.4    P2p
 ~~~
 
 ### Измените стоимость порта:
+#### SW1:
 ~~~
 SW1#
 SW1#conf 
@@ -668,4 +669,179 @@ Fa0/2            Root FWD 18        128.2    P2p
 Fa0/4            Desg LIS 19        128.4    P2p
 ~~~
 
+#### SW3:
+~~~
+SW3#
+SW3#sh sp
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.C920.8411
+             Cost        19
+             Port        2(FastEthernet0/2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
 
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     0009.7C31.2770
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/2            Root FWD 19        128.2    P2p
+Fa0/4            Altn BLK 19        128.4    P2p
+~~~
+
+### Удалите стоимость порта:
+
+#### SW1:
+~~~
+SW1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+SW1(config)#
+SW1(config)#
+SW1(config)#
+SW1(config)#int f0/2
+SW1(config-if)#
+SW1(config-if)#
+SW1(config-if)#
+SW1(config-if)#
+SW1(config-if)#no spa v 1 c 18
+SW1(config-if)#
+SW1(config-if)#
+SW1(config-if)#
+SW1(config-if)#end
+SW1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+SW1#
+SW1#
+SW1#sh sp
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.C920.8411
+             Cost        19
+             Port        2(FastEthernet0/2)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     0090.2127.5AEA
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/2            Root FWD 19        128.2    P2p
+Fa0/4            Desg FWD 19        128.4    P2p
+
+SW1#
+SW1#
+SW1#
+~~~
+
+
+## Наблюдение за процессом выбора протоколом STP порта, исходя из приоритета портов
+~~~
+ WARNING: Unauthorized access is prohibited! 
+
+User Access Verification
+
+Password: 
+Password: 
+
+SW2>en
+Password: 
+SW2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+SW2(config)#int ra f0/1, f0/3
+SW2(config-if-range)#no sh
+
+
+%LINK-5-CHANGED: Interface FastEthernet0/3, changed state to down
+SW2(config-if-range)#
+%LINK-5-CHANGED: Interface FastEthernet0/1, changed state to up
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface FastEthernet0/1, changed state to up
+
+SW2(config-if-range)#end
+SW2#
+%SYS-5-CONFIG_I: Configured from console by console
+
+SW2#
+SW2#
+~~~
+
+#### SW1:
+~~~
+SW1#sh sp
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.C920.8411
+             Cost        19
+             Port        1(FastEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     0090.2127.5AEA
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Root FWD 19        128.1    P2p
+Fa0/2            Altn BLK 19        128.2    P2p
+Fa0/3            Altn BLK 19        128.3    P2p
+Fa0/4            Altn BLK 19        128.4    P2p
+
+SW1#
+~~~
+
+#### SW2:
+~~~
+SW2#sh sp
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.C920.8411
+             This bridge is the root
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     0001.C920.8411
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/1            Desg FWD 19        128.1    P2p
+Fa0/3            Desg FWD 19        128.3    P2p
+Fa0/2            Desg FWD 19        128.2    P2p
+Fa0/4            Desg FWD 19        128.4    P2p
+
+~~~
+
+#### SW3:
+~~~
+SW3#sh sp
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.C920.8411
+             Cost        19
+             Port        1(FastEthernet0/1)
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     0009.7C31.2770
+             Hello Time  2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  20
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------------------------
+Fa0/3            Desg FWD 19        128.3    P2p
+Fa0/2            Altn BLK 19        128.2    P2p
+Fa0/1            Root FWD 19        128.1    P2p
+Fa0/4            Desg FWD 19        128.4    P2p
+~~~
