@@ -37,6 +37,7 @@
    3. [Настройка транка 802.1Q между коммутаторами;](readme.md#настройка-транка-802.1Q-между-коммутаторами)
    4. [Настройка маршрутизации между сетями VLAN;](readme.md#настройка-маршрутизации-между-сетями-VLAN)
    5. [Проверка, что маршрутизация между VLAN работает;](readme.md#проверка,-что-маршрутизация-между-VLAN-работает)
+   6. [Исправление ДЗ;](readme.md#Исправление_ДЗ)
 
 
 
@@ -471,3 +472,128 @@ R1(config)#
 ##  Проверьте, работает ли маршрутизация между VLAN
 ![](pc-a-s.png)
 ![](pcb-all.png)
+
+
+## Исправление ДЗ
+
+### Удаление интерфейса gi0/0.999
+~~~
+Press RETURN to get started!
+
+ WARNING: Unauthorized access is prohibited! 
+
+User Access Verification
+
+Password: 
+
+R1>en
+Password: 
+R1#sh ip int bri
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES NVRAM  up                    up 
+GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up 
+GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up 
+GigabitEthernet0/0.30  192.168.30.1    YES manual up                    up 
+GigabitEthernet0/0.999 unassigned      YES unset  up                    up 
+GigabitEthernet0/0.1000unassigned      YES unset  up                    up 
+GigabitEthernet0/1     unassigned      YES NVRAM  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+R1#
+R1#
+R1#
+R1#
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#no in
+R1(config)#no interface g
+R1(config)#no interface gigabitEthernet 0/0.999
+R1(config)#
+%LINK-3-UPDOWN: Interface GigabitEthernet0/0.999, changed state to down
+
+%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0.999, changed state to down
+
+R1(config)#end
+R1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+R1#sh ip int bri
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES NVRAM  up                    up 
+GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up 
+GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up 
+GigabitEthernet0/0.30  192.168.30.1    YES manual up                    up 
+GigabitEthernet0/0.1000unassigned      YES unset  up                    up 
+GigabitEthernet0/1     unassigned      YES NVRAM  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+R1#
+~~~
+
+### Изменение нативного vlan 1000 надо было организовать свой сабинтерфейс с правильной настройкой инкапсуляции:
+
+~~~
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#int gi0/0.1000
+R1(config-subif)#sw
+R1(config-subif)#sw
+R1(config-subif)#sw?
+% Unrecognized command
+R1(config-subif)#?
+  arp            Set arp type (arpa, probe, snap) or timeout
+  bandwidth      Set bandwidth informational parameter
+  delay          Specify interface throughput delay
+  description    Interface specific description
+  encapsulation  Set encapsulation type for an interface
+  exit           Exit from interface configuration mode
+  ip             Interface Internet Protocol config commands
+  ipv6           IPv6 interface subcommands
+  mtu            Set the interface Maximum Transmission Unit (MTU)
+  no             Negate a command or set its defaults
+  shutdown       Shutdown the selected interface
+  standby        HSRP interface configuration commands
+R1(config-subif)#e
+R1(config-subif)#en
+R1(config-subif)#encapsulation ?
+  dot1Q  IEEE 802.1Q Virtual LAN
+R1(config-subif)#encapsulation d
+R1(config-subif)#encapsulation dot1Q ?
+  <1-4094>  IEEE 802.1Q VLAN ID
+R1(config-subif)#encapsulation dot1Q 1000
+R1(config-subif)#?
+  arp            Set arp type (arpa, probe, snap) or timeout
+  bandwidth      Set bandwidth informational parameter
+  delay          Specify interface throughput delay
+  description    Interface specific description
+  encapsulation  Set encapsulation type for an interface
+  exit           Exit from interface configuration mode
+  ip             Interface Internet Protocol config commands
+  ipv6           IPv6 interface subcommands
+  mtu            Set the interface Maximum Transmission Unit (MTU)
+  no             Negate a command or set its defaults
+  shutdown       Shutdown the selected interface
+  standby        HSRP interface configuration commands
+R1(config-subif)#no sh
+R1(config-subif)#end
+R1#
+%SYS-5-CONFIG_I: Configured from console by console
+
+R1#sh ip int bri
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES NVRAM  up                    up 
+GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up 
+GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up 
+GigabitEthernet0/0.30  192.168.30.1    YES manual up                    up 
+GigabitEthernet0/0.1000192.168.100.1   YES manual up                    up 
+GigabitEthernet0/1     unassigned      YES NVRAM  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+R1#sh ip int bri
+Interface              IP-Address      OK? Method Status                Protocol 
+GigabitEthernet0/0     unassigned      YES NVRAM  up                    up 
+GigabitEthernet0/0.10  192.168.10.1    YES manual up                    up 
+GigabitEthernet0/0.20  192.168.20.1    YES manual up                    up 
+GigabitEthernet0/0.30  192.168.30.1    YES manual up                    up 
+GigabitEthernet0/0.1000192.168.100.1   YES manual up                    up 
+GigabitEthernet0/1     unassigned      YES NVRAM  administratively down down 
+Vlan1                  unassigned      YES unset  administratively down down
+R1#
+~~~
