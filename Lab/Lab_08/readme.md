@@ -308,20 +308,6 @@ R1(config)#
 R1(config)#banner motd #WARNING: Unauthorized access is prohibited! #
 R1(config)#
 R1(config)#
-R1(config)#ipv6 ?
-  access-list      Configure access lists
-  cef              Cisco Express Forwarding
-  dhcp             Configure Ipv6 DHCP
-  general-prefix   Configure a general IPv6 prefix
-  host             Configure static hostnames
-  local            Specify local options
-  nat              NAT-PT Configuration commands
-  neighbor         Neighbor
-  route            Configure static routes
-  router           Enable an IPV6 routing process
-  unicast-routing  Enable unicast routing
-R1(config)#ipv6 u
-R1(config)#ipv6 unicast-routing 
 R1(config)#end
 R1#
 *Mar 01 00:31:17.019: %SYS-5-CONFIG_I: Configured from console by console
@@ -425,95 +411,6 @@ R2(config)#banner motd #WARNING: Unauthorized access is prohibited! #
 R2(config)#
 R2(config)#
 R2(config)#
-R2(config)#
-R2(config)#?
-Configure commands:
-  aaa                Authentication, Authorization and Accounting.
-  access-list        Add an access list entry
-  banner             Define a login banner
-  bba-group          Configure BBA Group
-  boot               Modify system boot parameters
-  cdp                Global CDP configuration subcommands
-  class-map          Configure Class Map
-  clock              Configure time-of-day clock
-  config-register    Define the configuration register
-  crypto             Encryption module
-  default            Set a command to its defaults
-  do                 To run exec commands in config mode
-  dot11              IEEE 802.11 config commands
-  enable             Modify enable password parameters
-  end                Exit from configure mode
-  exit               Exit from configure mode
-  flow               Global Flow configuration subcommands
-  hostname           Set system's network name
-  interface          Select an interface to configure
-  ip                 Global IP configuration subcommands
-  ipv6               Global IPv6 configuration commands
-  key                Key management
-  license            Configure license features
-  line               Configure a terminal line
-  lldp               Global LLDP configuration subcommands
-  logging            Modify message logging facilities
-  login              Enable secure login checking
-  mac-address-table  Configure the MAC address table
-  no                 Negate a command or set its defaults
-  ntp                Configure NTP
-  parser             Configure parser
-  policy-map         Configure QoS Policy Map
-  port-channel       EtherChannel configuration
-  priority-list      Build a priority list
-  privilege          Command privilege parameters
-  queue-list         Build a custom queue list
-  router             Enable a routing process
-  secure             Secure image and configuration archival commands
-  security           Infra Security CLIs
-  service            Modify use of network based services
-  snmp-server        Modify SNMP engine parameters
-  spanning-tree      Spanning Tree Subsystem
-  tacacs-server      Modify TACACS query parameters
-  username           Establish User Name Authentication
-  vpdn               Virtual Private Dialup Network
-  vpdn-group         VPDN group configuration
-R2(config)#cdp ?
-  run  Enable CDP
-R2(config)#sd
-R2(config)#sd?
-% Unrecognized command
-R2(config)#ipv6
-R2(config)#ipv6 ?
-  access-list      Configure access lists
-  cef              Cisco Express Forwarding
-  dhcp             Configure Ipv6 DHCP
-  general-prefix   Configure a general IPv6 prefix
-  host             Configure static hostnames
-  local            Specify local options
-  nat              NAT-PT Configuration commands
-  neighbor         Neighbor
-  route            Configure static routes
-  router           Enable an IPV6 routing process
-  unicast-routing  Enable unicast routing
-R2(config)#ipv6?
-ipv6  
-R2(config)#ipv6 ro
-R2(config)#ipv6 rou
-R2(config)#ipv6 rou?
-route  router  
-R2(config)#ipv6 router
-% Incomplete command.
-R2(config)#ipv6 router
-R2(config)#ipv6 router ?
-  eigrp  Enhanced Interior Gateway Routing Protocol (EIGRP)
-  ospf   Open Shortest Path First (OSPF)
-  rip    IPv6 Routing Information Protocol (RIPv6)
-R2(config)#ipv6 route ?
-  X:X:X:X::X/<0-128>  IPv6 prefix
-R2(config)#
-R2(config)#
-R2(config)#
-R2(config)#ipv6 unicast-routing
-R2(config)#
-R2(config)#
-R2(config)#
 R2(config)#end
 R2#
 *Mar 01 00:23:40.280: %SYS-5-CONFIG_I: Configured from console by console
@@ -534,4 +431,21 @@ R2#copy running-config st
 R2#copy running-config startup-config 
 Destination filename [startup-config]? 
 Building configuration...
+~~~
+### Настройка интерфейсов и маршрутизации для обоих маршрутизаторов
+
+#### R1
+~~~
+R1#
+R1#
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#ipv6 ro
+R1(config)#ipv6 route 2001:db8:acad:2::1/64 2001:db8:acad:2::2
+R1(config)#
+R1#
+~~~
+#### R2
+~~~
+
 ~~~
