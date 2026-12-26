@@ -566,3 +566,42 @@ Bluetooth Connection:
                                      0.0.0.0
 ~~~
 ![](PC-A-1.png)
+
+
+### Настройка и проверка состояния DHCPv6 сервера на R1
+
+#### R1
+~~~
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#ipv
+R1(config)#ipv6 f
+R1(config)#ipv6 d
+R1(config)#ipv6 dhcp p
+R1(config)#ipv6 dhcp pool R2-STATEFUL
+R1(config-dhcpv6)#add
+R1(config-dhcpv6)#address pr
+R1(config-dhcpv6)#address prefix 2001:db8:acad:3:aaa::/80
+R1(config-dhcpv6)#dn
+R1(config-dhcpv6)#dns-server 2001:db8:acad::254
+R1(config-dhcpv6)#do
+R1(config-dhcpv6)#domain-name STATEFUL.com
+R1(config-dhcpv6)#int g0/0
+R1(config-if)#ipv
+R1(config-if)#ipv6 f
+R1(config-if)#ipv6 d
+R1(config-if)#ipv6 dhcp se
+R1(config-if)#ipv6 dhcp server R2
+R1(config-if)#ipv6 dhcp server R2-
+R1(config-if)#ipv6 dhcp server R2-STATEFUL
+R1(config-if)#end
+~~~
+
+### Настройка и проверка DHCPv6 Relay на R2
+
+![](PC-B.png)
+
+#### Настройте R2 в качестве агента DHCP-ретрансляции для локальной сети на G0/1.
