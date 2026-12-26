@@ -307,6 +307,7 @@ R1(config)#
 R1(config)#
 R1(config)#banner motd #WARNING: Unauthorized access is prohibited! #
 R1(config)#
+R1(config)#ipv un
 R1(config)#
 R1(config)#end
 R1#
@@ -410,6 +411,7 @@ R2(config)#
 R2(config)#banner motd #WARNING: Unauthorized access is prohibited! #
 R2(config)#
 R2(config)#
+R2(config)#ipv un
 R2(config)#
 R2(config)#end
 R2#
@@ -436,16 +438,90 @@ Building configuration...
 
 #### R1
 ~~~
+R1(config-if)#ipv6 add 2001:db8:acad:2::1/64
+R1(config-if)#ipv6 add fe80::1 li
+R1(config-if)#int g0/1
+R1(config-if)#ipv6 add 2001:db8:acad:1::1/64
+R1(config-if)#ipv6 add fe80::1 li
+R1(config-if)#end
+*Mar 01 00:55:27.804: %SYS-5-CONFIG_I: Configured from console by console
 R1#
+R1#
+R1#wr mem
+Building configuration...
+[OK]
 R1#
 R1#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#
+R1(config)#
 R1(config)#ipv6 ro
+R1(config)#ipv6 ro?
+route  router  
 R1(config)#ipv6 route 2001:db8:acad:2::1/64 2001:db8:acad:2::2
 R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#end
+R1#
+*Mar 01 00:56:32.154: %SYS-5-CONFIG_I: Configured from console by console
+R1#
+R1#cop ru st
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
 R1#
 ~~~
 #### R2
 ~~~
-
+R2#
+R2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#
+R2(config)#
+R2(config)#int g0/0
+R2(config-if)#ipv6 add 2001:db8:acad:2::2/64
+R2(config-if)#ipv6 add fe80::2 li
+R2(config-if)#int g0/1
+R2(config-if)#ipv6 add 2001:db8:acad:3::1/64
+R2(config-if)#ipv6 add fe80::1 li
+R2(config-if)#end
+R2#
+*Mar 01 00:59:10.006: %SYS-5-CONFIG_I: Configured from console by console
+R2#
+R2#
 ~~~
+### Проверка пинг
+#### R2	
+~~~
+R2#
+R2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#int g0/0
+R2(config-if)#no shut
+
+R2(config-if)#
+*Mar 01 01:01:07.592: %LINK-3-UPDOWN: Interface GigabitEthernet0/0, changed state to up
+R2(config-if)#
+R2(config-if)#
+R2(config-if)#
+*Mar 01 01:01:22.047: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up
+R2(config-if)#end
+R2#
+*Mar 01 01:01:39.161: %SYS-5-CONFIG_I: Configured from console by console
+R2#
+R2#
+R2#ping 2001:db8:acad:2::1
+
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:db8:acad:2::1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 0/0/0 ms
+
+R2#
+R2#
+~~~
+
+### Проверка назначения адреса SLAAC от R1
+
