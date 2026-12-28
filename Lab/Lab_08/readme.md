@@ -199,123 +199,184 @@ S1#
 
 #### R1
 ~~~
-Router>en
-Router# conf t
-Enter configuration commands, one per line.  End with CNTL/Z.
-Router(config)#
-Router(config)#ip domain-l
-Router(config)#sdas
-                ^
-% Invalid input detected at '^' marker.
-	
-Router(config)#dz
-                ^
-% Invalid input detected at '^' marker.
-	
-Router(config)#xz
-               ^
-% Invalid input detected at '^' marker.
-	
-Router(config)#z
-               ^
-% Invalid input detected at '^' marker.
-	
-Router(config)# 
-Router(config)#end
-Router#
-*Mar 01 00:25:37.427: %SYS-5-CONFIG_I: Configured from console by console
-Router#asd
-Translating "asd"...domain server (255.255.255.255)
-% Unknown command or computer name, or unable to find computer address
-
+Router>en  
+Router#con
 Router#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
-Router(config)#
-Router(config)#
 Router(config)#no ip domain-l
-Router(config)#
-Router(config)#
-Router(config)#host R1
-R1(config)#ip domain-n r1.dom.local
-R1(config)#cr k g r
-The name for the keys will be: R1.r1.dom.local
-Choose the size of the key modulus in the range of 360 to 4096 for your
-  General Purpose Keys. Choosing a key modulus greater than 512 may take
-  a few minutes.
+Router(config)#no ip domain-l
+Router(config)#no ip domain-l
+% Ambiguous command:  "no ip domain-l"
+Router(config)#no ip ?       
+Global IP configuration subcommands:
+  access-list             Named access-list
+  accounting-list         Select hosts for which IP accounting information is
+                          kept
+  accounting-threshold    Sets the maximum number of accounting entries
+  accounting-transits     Sets the maximum number of transit entries
+  address-pool            Specify default IP address pooling mechanism
+  admission               Network Admission Control (NAC)
+  alias                   Alias an IP address to a TCP port
+  arp                     IP ARP global configuration
+  as-path                 BGP autonomous system path filter
+  auth-proxy              Authentication Proxy
+  bgp-community           format for BGP community
+  bootp                   Config BOOTP services
+  cef                     Cisco Express Forwarding
+  classless               Follow classless routing forwarding rules
+  community-list          Add a community list entry
+  ddns                    Configure dynamic DNS
+  default-gateway         Specify default gateway (if not routing IP)
+  default-network         Flags networks as candidates for default routes
+  device                  Device tracking
+  dfp                     DFP configuration
+  dhcp                    Configure DHCP server and relay parameters
+  dhcp-client             Configure parameters for DHCP client operation
+  dhcp-server             Specify target DHCP server parameters
+  dns                     Configure DNS server for a zone
+  domain                  IP DNS Resolver
+  domain-list             Domain name to complete unqualified host names.
+  domain-lookup           Enable IP Domain Name System hostname translation
+  domain-name             Define the default domain name
+  drp                     Director response protocol configuration commands
+  explicit-path           Configure explicit-path
+  extcommunity-list       Add a extended community list entry
+  finger                  finger server
+  flow-aggregation        Configure flow aggregation
+  flow-cache              Configure netflow cache parameters
+  flow-capture            Capture additional netflow information
+  flow-egress             Configure netflow egress
+  flow-export             Specify host/port to send flow statistics
+  flow-top-talkers        Configure netflow top talkers
+  forward-protocol        Controls forwarding of physical and directed IP
+                          broadcasts
+  ftp                     FTP configuration commands
+  gdp                     Router discovery mechanism
+  gratuitous-arps         Generate gratuitous ARPs for PPP/SLIP peer addresses
+  host                    Add an entry to the ip hostname table
+  host-list               Configure a host list
+  host-routing            Enable host-based routing (proxy ARP and redirect)
+  hostname                Configure hostname types
+  hp-host                 Enable the HP proxy probe service
+  http                    HTTP server configuration
+  icmp                    ICMP options
+  identd                  Ident server
+  igmp                    IGMP global configuration
+  inspect                 Context-based Access Control Engine
+  ips                     Intrusion Prevention System
+  kerberos                KERBEROS configuration commands
+  local                   Specify local options
+  mfib                    Multicast Forwarding
+  mobile                  Enable Mobile IP services
+  mrm                     Configure IP Multicast Routing Monitor test
+                          parameters
+  mroute                  Configure static multicast routes
+  msdp                    MSDP global commands
+  multicast               Global IP Multicast Commands
+  multicast-routing       Enable IP multicast forwarding
+  mux                     IP Multiplex configuration commands
+  name-server             Specify address of name server to use
+  nat                     NAT configuration commands
+  nbar                    NBAR - Network Based Application Recognition
+  options                 IP Options treatment
+  ospf                    OSPF
+  pgm                     PGM Reliable Transport Protocol
+  pim                     PIM global commands
+  policy-list             Define IP Policy list
+  port-map                Port to application mapping (PAM) configuration
+                          commands
+  prefix-list             Build a prefix list
+  radius                  RADIUS configuration commands
+  rcmd                    Rcmd commands
+  reflexive-list          Reflexive access list
+  route                   Establish static routes
+  routing                 Enable IP routing
+  rsvp                    Configure static RSVP information
+  rtcp                    RTCP parameters
+  sap                     Global IP Multicast SAP Commands
+  scp                     Scp commands
+  sctp                    Global SCTP parameters
+  sdee                    Security Device Event Exchange
+  security                Specify system wide security information
+  sla                     IP Service Level Agreement
+  source-route            Process packets with source routing header options
+  ssh                     Configure ssh options
+  subnet-zero             Allow 'subnet zero' subnets
+  tacacs                  TACACS configuration commands
+  tcp                     Global TCP parameters
+  telnet                  Specify telnet options
+  tftp                    tftp configuration commands
+  traffic-export          IP traffic export configuration commands
+  trigger-authentication  Trigger-authentication configurations parameters
+  udptn                   UDPTN configuration commands
+  urlfilter               URL Filtering Engine
+  verify                  URPF SNMP trap and IP packet header validation
+                          command
+  vrf                     Configure an IP VPN Routing/Forwarding instance
+  wccp                    Web-Cache Coordination Protocol IPv4 Commands
 
-How many bits in the modulus [512]: 2048
-% Generating 2048 bit RSA keys, keys will be non-exportable...[OK]
+Router(config)#no ip do
+Router(config)#no ip domain-l
+Router(config)#no ip domain-l?
+domain-list  domain-lookup  
 
-R1(config)#
-*Mar 1 0:29:27.384: %SSH-5-ENABLED: SSH 1.99 has been enabled
-R1(config)#
-R1(config)#
-R1(config)#ip ss v2
-                  ^
-% Invalid input detected at '^' marker.
-	
-R1(config)#ip ss v 2
-R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#ip ss t 60
-R1(config)#
-R1(config)#
-R1(config)#ip ss a 2
-R1(config)#use
-R1(config)#username admin pri 15 sec Adm1nP@55
-R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#ena sec class
-R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#lin con 0
+Router(config)#no ip domain-lo
+Router(config)#no ip domain-lookup 
+Router(config)#hostna
+Router(config)#hostname R1
+R1(config)#en sec class
+R1(config)#line con 0
 R1(config-line)#logg
+R1(config-line)#logging 
 R1(config-line)#logging s
 R1(config-line)#logging synchronous 
-R1(config-line)#
-R1(config-line)#
 R1(config-line)#pass cisco
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#login
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#lin vty 0 5
+R1(config-line)#log
+% Ambiguous command:  "log"
+R1(config-line)#logi
+R1(config-line)#login 
+R1(config-line)#line vty 0 5
+                           ^
+% Invalid input detected at '^' marker.
+
+R1(config)#line vty 0 ?
+  <1-4>  Last Line number
+  <cr>
+
+R1(config)#line vty 0 4
 R1(config-line)#pass cisco
-R1(config-line)#
-R1(config-line)#login loc
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#tra in ssh
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#exit
-R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#ser pass
-R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#banner motd #WARNING: Unauthorized access is prohibited! #
-R1(config)#
-R1(config)#ipv un
-R1(config)#
-R1(config)#end
+R1(config-line)#end
 R1#
-*Mar 01 00:31:17.019: %SYS-5-CONFIG_I: Configured from console by console
-R1#cop ru st
-Destination filename [startup-config]? 
+R1#
+R1#con
+*Dec 28 13:55:47.161: %SYS-5-CONFIG_I: Configured from console by console
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#banner motd #
+Enter TEXT message.  End with the character '#'.
+WARNING: Unauthorized access is prohibited! #
+R1(config)#
+R1(config)#
+R1(config)#banner motd # WARNING: Unauthorized access is prohibited! #
+R1(config)#int ran e0/2-3
+R1(config-if-range)#shut
+R1(config-if-range)#end
+R1#
+R1#
+R1#
+R1#
+*Dec 28 13:57:32.370: %SYS-5-CONFIG_I: Configured from console by console
+R1#    
+R1#
+R1#
+R1#wr mem
 Building configuration...
 [OK]
+R1#
 ~~~
 
 
