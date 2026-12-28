@@ -363,6 +363,34 @@ Building configuration...
 
 ### Настройка и проверка DHCPv6 Relay на R2
 
-![](PC-B-1.png)
+![](PC-B.png)
 
 #### Настройте R2 в качестве агента DHCP-ретрансляции для локальной сети на G0/1.
+#### R2
+~~~
+R2#
+R2#
+R2#
+R2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#
+R2(config)#
+R2(config)#
+R2(config)#
+R2(config)#
+R2(config)#int e0/1
+R2(config-if)#ipv nd mana
+R2(config-if)#ipv nd managed-config-flag 
+R2(config-if)#ipv dh
+R2(config-if)#ipv dhcp re
+R2(config-if)#ipv dhcp relay de
+R2(config-if)#ipv dhcp relay destination 2001:db8:acad:2::1 e0/0
+R2(config-if)#end
+*Dec 28 19:33:32.434: %SYS-5-CONFIG_I: Configured from console by console
+R2#cop ru st
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+R2#
+
+~~~
