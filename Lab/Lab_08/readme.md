@@ -394,3 +394,5 @@ Building configuration...
 R2#
 
 ~~~
+### Попытка получить адрес IPv6 из DHCPv6 на PC-B
+![](PC-B-1.png)
