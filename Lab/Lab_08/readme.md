@@ -300,7 +300,7 @@ Success rate is 100 percent (5/5), round-trip min/avg/max = 4/4/4 ms
 ![](PC-A.png)
 
 ### Настройка и проверка сервера DHCPv6 без сохранения на R1
-
+![](PC-A-1.png)
 #### Настройте R1 для предоставления DHCPv6 без состояния для PC-A
 ~~~
 1(config)#
