@@ -334,32 +334,31 @@ Building configuration...
 
 #### R1
 ~~~
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
 R1(config)#
 R1(config)#
 R1(config)#
 R1(config)#
-R1(config)#
-R1(config)#ipv
-R1(config)#ipv6 f
-R1(config)#ipv6 d
-R1(config)#ipv6 dhcp p
-R1(config)#ipv6 dhcp pool R2-STATEFUL
+R1(config)#ipv dh poo R2-STATEFUL
 R1(config-dhcpv6)#add
 R1(config-dhcpv6)#address pr
 R1(config-dhcpv6)#address prefix 2001:db8:acad:3:aaa::/80
-R1(config-dhcpv6)#dn
+R1(config-dhcpv6)#dns 
 R1(config-dhcpv6)#dns-server 2001:db8:acad::254
-R1(config-dhcpv6)#do
+R1(config-dhcpv6)#dom
 R1(config-dhcpv6)#domain-name STATEFUL.com
-R1(config-dhcpv6)#int g0/0
-R1(config-if)#ipv
-R1(config-if)#ipv6 f
-R1(config-if)#ipv6 d
-R1(config-if)#ipv6 dhcp se
-R1(config-if)#ipv6 dhcp server R2
-R1(config-if)#ipv6 dhcp server R2-
-R1(config-if)#ipv6 dhcp server R2-STATEFUL
+R1(config-dhcpv6)#int e0/0
+R1(config-if)#ipv dh
+R1(config-if)#ipv dhcp ser
+R1(config-if)#ipv dhcp server R2-STATEFUL
 R1(config-if)#end
+R1#
+*Dec 28 17:06:38.378: %SYS-5-CONFIG_I: Configured from console by console
+R1#cop ru st
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
 ~~~
 
 ### Настройка и проверка DHCPv6 Relay на R2
