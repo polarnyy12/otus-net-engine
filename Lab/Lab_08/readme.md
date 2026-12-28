@@ -70,7 +70,9 @@ S1(config-line)#
 S1(config-line)#exit
 S1(config)#serv pas
 S1(config)#banner motd # WARNING: Unauthorized access is prohibited! #
-S1(config)#end
+S2(config)#int r e0/0-1
+S2(config-if-range)#shut
+S2(config-if-range)#end
 S1#
 S1#
 S1#
