@@ -199,181 +199,50 @@ S1#
 
 #### R1
 ~~~
-Router>en  
-Router#con
+Router>
+Router>
+Router>en
 Router#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
-Router(config)#no ip domain-l
-Router(config)#no ip domain-l
-Router(config)#no ip domain-l
-% Ambiguous command:  "no ip domain-l"
-Router(config)#no ip ?       
-Global IP configuration subcommands:
-  access-list             Named access-list
-  accounting-list         Select hosts for which IP accounting information is
-                          kept
-  accounting-threshold    Sets the maximum number of accounting entries
-  accounting-transits     Sets the maximum number of transit entries
-  address-pool            Specify default IP address pooling mechanism
-  admission               Network Admission Control (NAC)
-  alias                   Alias an IP address to a TCP port
-  arp                     IP ARP global configuration
-  as-path                 BGP autonomous system path filter
-  auth-proxy              Authentication Proxy
-  bgp-community           format for BGP community
-  bootp                   Config BOOTP services
-  cef                     Cisco Express Forwarding
-  classless               Follow classless routing forwarding rules
-  community-list          Add a community list entry
-  ddns                    Configure dynamic DNS
-  default-gateway         Specify default gateway (if not routing IP)
-  default-network         Flags networks as candidates for default routes
-  device                  Device tracking
-  dfp                     DFP configuration
-  dhcp                    Configure DHCP server and relay parameters
-  dhcp-client             Configure parameters for DHCP client operation
-  dhcp-server             Specify target DHCP server parameters
-  dns                     Configure DNS server for a zone
-  domain                  IP DNS Resolver
-  domain-list             Domain name to complete unqualified host names.
-  domain-lookup           Enable IP Domain Name System hostname translation
-  domain-name             Define the default domain name
-  drp                     Director response protocol configuration commands
-  explicit-path           Configure explicit-path
-  extcommunity-list       Add a extended community list entry
-  finger                  finger server
-  flow-aggregation        Configure flow aggregation
-  flow-cache              Configure netflow cache parameters
-  flow-capture            Capture additional netflow information
-  flow-egress             Configure netflow egress
-  flow-export             Specify host/port to send flow statistics
-  flow-top-talkers        Configure netflow top talkers
-  forward-protocol        Controls forwarding of physical and directed IP
-                          broadcasts
-  ftp                     FTP configuration commands
-  gdp                     Router discovery mechanism
-  gratuitous-arps         Generate gratuitous ARPs for PPP/SLIP peer addresses
-  host                    Add an entry to the ip hostname table
-  host-list               Configure a host list
-  host-routing            Enable host-based routing (proxy ARP and redirect)
-  hostname                Configure hostname types
-  hp-host                 Enable the HP proxy probe service
-  http                    HTTP server configuration
-  icmp                    ICMP options
-  identd                  Ident server
-  igmp                    IGMP global configuration
-  inspect                 Context-based Access Control Engine
-  ips                     Intrusion Prevention System
-  kerberos                KERBEROS configuration commands
-  local                   Specify local options
-  mfib                    Multicast Forwarding
-  mobile                  Enable Mobile IP services
-  mrm                     Configure IP Multicast Routing Monitor test
-                          parameters
-  mroute                  Configure static multicast routes
-  msdp                    MSDP global commands
-  multicast               Global IP Multicast Commands
-  multicast-routing       Enable IP multicast forwarding
-  mux                     IP Multiplex configuration commands
-  name-server             Specify address of name server to use
-  nat                     NAT configuration commands
-  nbar                    NBAR - Network Based Application Recognition
-  options                 IP Options treatment
-  ospf                    OSPF
-  pgm                     PGM Reliable Transport Protocol
-  pim                     PIM global commands
-  policy-list             Define IP Policy list
-  port-map                Port to application mapping (PAM) configuration
-                          commands
-  prefix-list             Build a prefix list
-  radius                  RADIUS configuration commands
-  rcmd                    Rcmd commands
-  reflexive-list          Reflexive access list
-  route                   Establish static routes
-  routing                 Enable IP routing
-  rsvp                    Configure static RSVP information
-  rtcp                    RTCP parameters
-  sap                     Global IP Multicast SAP Commands
-  scp                     Scp commands
-  sctp                    Global SCTP parameters
-  sdee                    Security Device Event Exchange
-  security                Specify system wide security information
-  sla                     IP Service Level Agreement
-  source-route            Process packets with source routing header options
-  ssh                     Configure ssh options
-  subnet-zero             Allow 'subnet zero' subnets
-  tacacs                  TACACS configuration commands
-  tcp                     Global TCP parameters
-  telnet                  Specify telnet options
-  tftp                    tftp configuration commands
-  traffic-export          IP traffic export configuration commands
-  trigger-authentication  Trigger-authentication configurations parameters
-  udptn                   UDPTN configuration commands
-  urlfilter               URL Filtering Engine
-  verify                  URPF SNMP trap and IP packet header validation
-                          command
-  vrf                     Configure an IP VPN Routing/Forwarding instance
-  wccp                    Web-Cache Coordination Protocol IPv4 Commands
-
-Router(config)#no ip do
-Router(config)#no ip domain-l
-Router(config)#no ip domain-l?
-domain-list  domain-lookup  
-
-Router(config)#no ip domain-lo
-Router(config)#no ip domain-lookup 
-Router(config)#hostna
-Router(config)#hostname R1
+Router(config)#
+Router(config)#
+Router(config)#host R1
+R1(config)#no ip d
+R1(config)#no ip do
+R1(config)#no ip domain-n
+R1(config)#no ip domain-name 
 R1(config)#en sec class
-R1(config)#line con 0
-R1(config-line)#logg
-R1(config-line)#logging 
-R1(config-line)#logging s
-R1(config-line)#logging synchronous 
+R1(config)#lin con 0
+R1(config-line)#logg s
+R1(config-line)#logg synchronous 
+R1(config-line)#
+R1(config-line)#
 R1(config-line)#pass cisco
-R1(config-line)#log
-% Ambiguous command:  "log"
+R1(config-line)#
+R1(config-line)#
 R1(config-line)#logi
-R1(config-line)#login 
-R1(config-line)#line vty 0 5
-                           ^
-% Invalid input detected at '^' marker.
-
-R1(config)#line vty 0 ?
-  <1-4>  Last Line number
-  <cr>
-
-R1(config)#line vty 0 4
+R1(config-line)#lin v 0 4
 R1(config-line)#pass cisco
-R1(config-line)#end
-R1#
-R1#
-R1#con
-*Dec 28 13:55:47.161: %SYS-5-CONFIG_I: Configured from console by console
-R1#conf t
-Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#logi
+R1(config-line)#
+R1(config-line)#exit
 R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#banner motd #
-Enter TEXT message.  End with the character '#'.
-WARNING: Unauthorized access is prohibited! #
-R1(config)#
-R1(config)#
+R1(config)#ser pass
+R1(config)#ser password-encryption 
 R1(config)#banner motd # WARNING: Unauthorized access is prohibited! #
-R1(config)#int ran e0/2-3
+R1(config)#ipv
+R1(config)#ipv6 u
+R1(config)#ipv6 unicast-routing 
+R1(config)#int r e0/2-3
 R1(config-if-range)#shut
 R1(config-if-range)#end
-R1#
-R1#
-R1#
-R1#
-*Dec 28 13:57:32.370: %SYS-5-CONFIG_I: Configured from console by console
-R1#    
-R1#
-R1#
-R1#wr mem
+R1#cop r 
+*Dec 28 16:01:51.611: %SYS-5-CONFIG_I: Configured from console by console
+R1#cop r st
+Destination filename [startup-config]? 
 Building configuration...
 [OK]
 R1#
