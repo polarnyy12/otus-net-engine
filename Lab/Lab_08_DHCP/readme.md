@@ -7,85 +7,137 @@
 
 ## Таблица адресации.
 
-| Устройство   | Интерфейс            | IPv6-адрес                           |
-|-------------:|:---------------------|-------------------------------------:|
-| R1           | G0/0                 | 2001:db8:acad:2::1/64                | 
-|              |                      | fe80::1                              | 
-|              | G0/1                 | 2001:db8:acad:1::1/64                | 
-|              |                      | fe80::1               	    		     | 
-| R2           | G0/0                 | 2001:db8:acad:2::2/64   	     		 | 
-|              |                      | fe80::2                 		   	 | 
-|              | G0/1                 | 2001:db8:acad:3::1/64  				 | 
-|              |                      | fe80::1                				 | 
-| PC-A         | NIC                  | DHCP                   				 | 
-| PC-B         | NIC                  | DHCP                  			     | 
+| Устройство   | Интерфейс   | IP-адрес              | Маска подсети         | Шлюз по умолчанию |
+|-------------:|:------------|----------------------:|----------------------:|------------------:|
+| R1           | e0/0        | 10.0.0.1              | 255.255.255.252       |                   | 
+|              | e0/1        |                       |                       |                   | 
+|              | e0/1.100    | 10.0.100.1            | 255.255.255.192       |                   | 
+|              | e0/1.200    | 10.0.200.1            | 255.255.255.224       |                   | 
+|              | e0/1.1000   |                       |                       |                   |
+| R2           | e0/0        | 10.0.0.2              | 255.255.255.252       |                   | 
+|              | e0/1        | 10.0.1.1              | 255.255.255.240       |                   |
+| S1           | VLAN 200    | 10.0.200.2            | 255.255.255.224       | 10.0.200.1        |
+| S2           | VLAN 1      |                       |                       |                   |
+| PC-A         | NIC         | DHCP                  | DHCP                  | DHCP              | 
+| PC-B         | NIC         | DHCP                  | DHCP                  | DHCP              |
 
+## Таблица VLAN.
+
+| VLAN         | Имя                  | Назначенный интерфейс    |
+|-------------:|:---------------------|-------------------------:|
+| 1            | Нет                  | S2: e0/2                 |
+| 100          | Клиенты              | S1: e0/3                 |
+| 200          | Управление           | S1: VLAN 200             |
+| 999          | Parking_Lot          | S1: e0/1-2               |
+| 1000         | Собственная          |                          |
 
 ##  	Задачи:
 
    1. [Создание сети и настройка основных параметров устройства;](readme.md#создание-сети-и-настройка-основных-параметров-устройства)
-   2. [Проверка назначения адреса SLAAC от R1;](readme.md#Проверка-назначения-адреса-SLAAC-от-R1)
-   3. [Настройка и проверка сервера DHCPv6 без сохранения на R1;](readme.md#Настройка-и-проверка-сервера-DHCPv6-без-сохранения-на-R1)
-   4. [Настройка и проверка состояния DHCPv6 сервера на R1;](readme.md#Настройка-и-проверка-состояния-DHCPv6-сервера-на-R1)
-   5. [Настройка и проверка DHCPv6 Relay на R2;](readme.md#Настройка-и-проверка-DHCPv6-Relay-на-R2)
+   2. [Настройка и проверка двух серверов DHCPv4 на R1;](readme.md#ПНастройка-и-проверка-двух-серверов-DHCPv4-на-R1)
+   3. [Настройка и проверка DHCP-ретрансляции на R2;](readme.md#Настройка-и-проверка-DHCP-ретрансляции-на-R2)
 
 
 ###  Создание сети и настройка основных параметров устройства
-#### S1
-
+#### R1
 ~~~
-Switch>
-Switch>en
-Switch#conf t
+Router>
+Router>en
+Router#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
-Switch(config)#no ip d
-Switch(config)#no ip do
-Switch(config)#no ip domain-n
-Switch(config)#host S1
-S1(config)#en sec class
-S1(config)#li con 0
-% Ambiguous command:  "li con 0"
-S1(config)#lin con 0
-S1(config-line)#
-S1(config-line)#
-S1(config-line)#
-S1(config-line)#logg s
-S1(config-line)#
-S1(config-line)#
-S1(config-line)#pass cisco
-S1(config-line)#
-S1(config-line)#
-S1(config-line)#logi
-S1(config-line)#
-S1(config-line)#lin v 0 4
-S1(config-line)#
-S1(config-line)#
-S1(config-line)#pass cisco
-S1(config-line)#
-S1(config-line)#log
+Router(config)#no ip dom
+Router(config)#no ip domain-l
+Router(config)#no ip domain-lok
+Router(config)#no ip domain-loc
+Router(config)#no ip domain-lo?
+domain-lookup  
+
+Router(config)#no ip domain-loo
+Router(config)#no ip domain-lookup 
+Router(config)#host R1
+R1(config)#en sec class
+R1(config)#lin con 0
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#logg s
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#pass cisco 
+R1(config-line)#
+R1(config-line)#logi
+R1(config-line)#li vt 0 4
+% Ambiguous command:  "li vt 0 4"
+R1(config)#lin vt 0 4
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#pass cisco
+R1(config-line)#
+R1(config-line)#log
 % Ambiguous command:  "log"
-S1(config-line)#logi
-S1(config-line)#
-S1(config-line)#
-S1(config-line)#exit
-S1(config)#serv pas
-S1(config)#banner motd # WARNING: Unauthorized access is prohibited! #
-S2(config)#int r e0/0-1
-S2(config-if-range)#shut
-S2(config-if-range)#end
-S1#
-S1#
-S1#
-S1#
-*Dec 28 16:08:30.239: %SYS-5-CONFIG_I: Configured from console by console
-S1#cop ru st
+R1(config-line)#logi
+R1(config-line)#
+R1(config-line)#
+R1(config-line)#ex
+% Ambiguous command:  "ex"
+R1(config-line)#exi
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#ser pass
+R1(config)#banner motd # WARNING: Unauthorized access is prohibited! #
+R1(config)#
+R1(config)#
+R1(config)#cl
+R1(config)#cl?
+class-map  clns  clock  
+
+R1(config)#clo
+R1(config)#clock ?
+  calendar-valid  Calendar time is authoritative
+  summer-time     Configure summer (daylight savings) time
+  timezone        Configure time zone
+
+R1(config)#clock t
+R1(config)#clock timezone ?
+  WORD  name of time zone
+
+R1(config)#clock timezone MSK
+% Incomplete command.
+
+R1(config)#clock timezone ?  
+  WORD  name of time zone
+
+R1(config)#clock timezone msk
+% Incomplete command.
+
+R1(config)#clock timezone moscow
+% Incomplete command.
+
+R1(config)#clock timezone moscow?
+WORD  
+
+R1(config)#clock timezone moscow ?
+  <-23 - 23>  Hours offset from UTC
+
+R1(config)#clock timezone +3     
+% Incomplete command.
+
+R1(config)#clock timezone moscow +3
+R1(config)#
+*Dec 29 17:59:08.856: %SYS-6-CLOCKUPDATE: System clock has been updated from 17:59:08 UTC Tue Dec 29 2026 to 20:59:08 moscow Tue Dec 29 20
+26, configured from console by console.
+R1(config)#
+R1(config)#end
+R1#co
+*Dec 29 17:59:23.487: %SYS-5-CONFIG_I: Configured from console by console
+R1#cop ru st
 Destination filename [startup-config]? 
 Building configuration...
-Compressed configuration from 873 bytes to 634 bytes[OK]
-S1#
+[OK]
+R1#
 ~~~
 
-#### R1
+#### R2
 ~~~
 Router>
 Router>
@@ -94,46 +146,57 @@ Router#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 Router(config)#
 Router(config)#
-Router(config)#host R1
-R1(config)#no ip d
-R1(config)#no ip do
-R1(config)#no ip domain-n
-R1(config)#no ip domain-name 
-R1(config)#en sec class
-R1(config)#lin con 0
-R1(config-line)#logg s
-R1(config-line)#logg synchronous 
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#pass cisco
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#logi
-R1(config-line)#lin v 0 4
-R1(config-line)#pass cisco
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#
-R1(config-line)#logi
-R1(config-line)#
-R1(config-line)#exit
-R1(config)#
-R1(config)#ser pass
-R1(config)#ser password-encryption 
-R1(config)#banner motd # WARNING: Unauthorized access is prohibited! #
-R1(config)#ipv
-R1(config)#ipv6 u
-R1(config)#ipv6 unicast-routing 
-R1(config)#int r e0/2-3
-R1(config-if-range)#shut
-R1(config-if-range)#end
-R1#cop r 
-*Dec 28 16:01:51.611: %SYS-5-CONFIG_I: Configured from console by console
-R1#cop r st
+Router(config)#
+Router(config)#ip doma
+Router(config)#ip domain-loo
+Router(config)#no ip domain-loo
+Router(config)#
+Router(config)#
+Router(config)#host R2
+R2(config)#en sec class
+R2(config)#lin con 0
+R2(config-line)#logg s
+R2(config-line)#
+R2(config-line)#
+R2(config-line)#pass cisco
+R2(config-line)#login
+R2(config-line)#lin v 0 4
+R2(config-line)#pass cisco 
+R2(config-line)#
+R2(config-line)#
+R2(config-line)#logi
+R2(config-line)#
+R2(config-line)#
+R2(config-line)#exit
+R2(config)#
+R2(config)#
+R2(config)#
+R2(config)#ser pass
+R2(config)#
+R2(config)#
+R2(config)#banner motd # WARNING: Unauthorized access is prohibited! #
+R2(config)#clo
+R2(config)#clock ?
+  calendar-valid  Calendar time is authoritative
+  summer-time     Configure summer (daylight savings) time
+  timezone        Configure time zone
+
+R2(config)#clock t
+R2(config)#clock timezone msk +3
+R2(config)#
+*Dec 29 18:03:39.708: %SYS-6-CLOCKUPDATE: System clock has been updated from 18:03:39 UTC Tue Dec 29 2026 to 21:03:39 msk Tue Dec 29 2026,
+ configured from console by console.
+R2(config)#
+R2(config)#
+R2(config)#end
+R2#
+R2#cop
+*Dec 29 18:03:47.441: %SYS-5-CONFIG_I: Configured from console by console
+R2#cop ru st
 Destination filename [startup-config]? 
 Building configuration...
 [OK]
-R1#
+R2#
 ~~~
 
 
