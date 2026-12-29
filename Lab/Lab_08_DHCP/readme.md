@@ -38,9 +38,9 @@
    3. [Настройка и проверка DHCP-ретрансляции на R2;](readme.md#Настройка-и-проверка-DHCP-ретрансляции-на-R2)
 
 
-###  Создание сети и настройка основных параметров устройства
-#### Произведите базовую настройку маршрутизаторов
-##### R1
+##  Создание сети и настройка основных параметров устройства
+### Произведите базовую настройку маршрутизаторов
+#### R1
 ~~~
 Router>
 Router>en
@@ -138,7 +138,7 @@ Building configuration...
 R1#
 ~~~
 
-##### R2
+#### R2
 ~~~
 Router>
 Router>
@@ -201,260 +201,303 @@ R2#
 ~~~
 
 
-### Настройка интерфейсов и маршрутизации для обоих маршрутизаторов
-
+### Настройка маршрутизации между сетями VLAN на маршрутизаторе R1
 #### R1
 ~~~
-WARNING: Unauthorized access is prohibited! 
-
-User Access Verification
-
-Password: 
-Password: 
 R1>en
 Password: 
 R1#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
 R1(config)#
 R1(config)#
-R1(config)#int e0/0
-R1(config-if)#ipv
-R1(config-if)#ipv6 ad
-R1(config-if)#ipv6 address 2001:db8:acad:2::1/64
-R1(config-if)#
-R1(config-if)#
-R1(config-if)#ipv6 address fe80::1 l            
-R1(config-if)#ipv6 address fe80::1 l
-R1(config-if)#int e0/1                          
-R1(config-if)#ipv6 address 2001:db8:acad:1::1/64
-R1(config-if)#ipv6 address fe80::1 l            
-R1(config-if)#end
-R1#cop r
-*Dec 28 16:20:38.407: %SYS-5-CONFIG_I: Configured from console by console
-R1#cop ru st
-Destination filename [startup-config]? 
-Building configuration...
-[OK]
-R1#
-~~~
-#### R2
-~~~
-WARNING: Unauthorized access is prohibited! 
+R1(config)#int e0/1
+R1(config-if)#no sh
+R1(config-if)#int e0/1
+*Dec 29 18:11:58.606: %LINK-3-UPDOWN: Interface Ethernet0/1, changed state to up
+*Dec 29 18:11:59.610: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/1, changed state to up
+R1(config-if)#int e0/1.100
+R1(config-subif)#ip add
+R1(config-subif)#ip address 10.0.100.1 255.255.255.192
 
-User Access Verification
+% Configuring IP routing on a LAN subinterface is only allowed if that 
+subinterface is already configured as part of an IEEE 802.10, IEEE 802.1Q, 
+or ISL vLAN.
 
-Password: 
-R2>en
-Password: 
-R2#conf t
-Enter configuration commands, one per line.  End with CNTL/Z.
-R2(config)#int e0/0
-R2(config-if)#ipv add 2001:db8:acad:2::2/64
-R2(config-if)#ipv add fe80::2              
-% Incomplete command.
+R1(config-subif)#?                                    
+Interface configuration commands:
+  aaa              Authentication, Authorization and Accounting.
+  arp              Set arp type (arpa, probe, snap), timeout, log options or
+                   packet priority
+  backup           Modify backup parameters
+  bandwidth        Set bandwidth informational parameter
+  bfd              BFD interface configuration commands
+  bgp-policy       Apply policy propagated by bgp community string
+  bridge-group     Transparent bridging interface parameters
+  cdp              CDP interface subcommands
+  clns             CLNS interface subcommands
+  crypto           Encryption/Decryption commands
+  cts              Configure Cisco Trusted Security
+  cws              Configure Cloud Web Security
+  decnet           Interface DECnet config commands
+  default          Set a command to its defaults
+  delay            Specify interface throughput delay
+  description      Interface specific description
+  dlsw             DLSw interface subcommands
+  dspu             Down Stream PU
+  encapsulation    Set encapsulation type for an interface
+  eou              EAPoUDP Interface Configuration Commands
+  ethernet         Ethernet interface parameters
+  exit             Exit from interface configuration mode
+  fhrp             Configure FHRP
+  flow-sampler     Attach flow sampler to the interface
+  fras             DLC Switch Interface Command
+  glbp             Gateway Load Balancing Protocol interface commands
+  h323-gateway     Configure H323 Gateway
+  ip               Interface Internet Protocol config commands
+  ipv6             IPv6 interface subcommands
+  isis             IS-IS commands
+  iso-igrp         ISO-IGRP interface subcommands
+  keepalive        Enable keepalive
+  lat              LAT commands
+  lisp             Locator/ID Separation Protocol
+  llc2             LLC2 Interface Subcommands
+  lldp             LLDP interface subcommands
+  logging          Configure logging for interface
+  mace             Measurement Aggregation and Correlation Engine
+  mpls             Configure MPLS interface parameters
+  mtu              Set the interface Maximum Transmission Unit (MTU)
+  nat64            NAT64 interface commands
+  netbios          Use a defined NETBIOS access list or enable name-caching
+  no               Negate a command or set its defaults
+  ntp              Configure NTP
+  onep             Configure onep settings
+  ospfv3           OSPFv3 interface commands
+  performance      Global performance monitor configuration
+  pppoe            pppoe interface subcommands
+  pppoe-client     pppoe client
+  rate-limit       Rate Limit
+  redundancy       RG redundancy interface config
+  routing          Per-interface routing configuration
+  service-policy   Configure CPL Service Policy
+  service-routing  Service Routing in Interface Mode
+  shutdown         Shutdown the selected interface
+  sna              SNA pu configuration
+  snapshot         Configure snapshot support on the interface
+  snmp             Modify SNMP interface parameters
+  source           Get config from another source
+  srlg             Interface Shared Risk Link Group config commands
+  standby          HSRP interface configuration commands
+  tarp             TARP interface subcommands
+  timeout          Define timeout values for this interface
+  topology         Configure routing topology on the interface
+  user-group       Interface-User-group Association
+  vrf              VPN Routing/Forwarding parameters on the interface
+          
+R1(config-subif)#en
+R1(config-subif)#encapsulation ?
+  dot1Q  IEEE 802.1Q Virtual LAN
 
-R2(config-if)#ipv add fe80::2 l
-R2(config-if)#int e0/1                     
-R2(config-if)#ipv add 2001:db8:acad:3::1/64
-R2(config-if)#ipv add fe80::1 l            
-R2(config-if)#
-R2(config-if)#
-R2(config-if)#end
-R2#
-R2#
-R2#cop 
-*Dec 28 16:22:38.277: %SYS-5-CONFIG_I: Configured from console by console
-R2#cop ru st
-Destination filename [startup-config]? 
-Building configuration...
-[OK]
-R2#
-~~~
-### Проверка пинг
-#### R2	
-~~~
-R2#ping 2001:db8:acad:2::1
-Type escape sequence to abort.
-Sending 5, 100-byte ICMP Echos to 2001:DB8:ACAD:2::1, timeout is 2 seconds:
+R1(config-subif)#encapsulation d
+R1(config-subif)#encapsulation dot1Q ?
+  <1-4094>  IEEE 802.1Q VLAN ID
 
-% No valid route for destination
-Success rate is 0 percent (0/1)
-R2#ping 2001:db8:acad:2::1
-Type escape sequence to abort.
-Sending 5, 100-byte ICMP Echos to 2001:DB8:ACAD:2::1, timeout is 2 seconds:
+R1(config-subif)#encapsulation dot1Q 100
+R1(config-subif)#encapsulation dot1Q ?  
+  <1-4094>  IEEE 802.1Q VLAN ID
 
-% No valid route for destination
-Success rate is 0 percent (0/1)
-R2#ping 2001:db8:acad:2::2
-Type escape sequence to abort.
-Sending 5, 100-byte ICMP Echos to 2001:DB8:ACAD:2::2, timeout is 2 seconds:
-
-% No valid route for destination
-Success rate is 0 percent (0/1)
-R2#conf t
-Enter configuration commands, one per line.  End with CNTL/Z.
-R2(config)#ipv6 u
-R2(config)#ipv6 unicast-routing 
-R2(config)#ipv6 ?               
-  access-list        Configure access lists
-  cef                Cisco Express Forwarding for IPv6
-  cga                Configure IPv6 certified generated address
-  dhcp               Configure IPv6 DHCP
-  dhcp-relay         Configure IPv6 DHCP relay agent
-  flowset            Set flow label random for originated packets
-  general-prefix     Configure a general IPv6 prefix
-  hop-limit          Configure hop count limit
-  icmp               Configure ICMP parameters
-  inspect            Context-based Access Control Engine
-  local              Specify local options
-  mfib               Multicast Forwarding
-  mld                Global mld commands
-  mobile             Mobile IPv6
-  mobile             Mobile IPv6
-  multicast          Configure multicast related commands
-  multicast-routing  Enable IPv6 multicast
-  mux                IP multiplex configuration commands
-  nat                NAT-PT Configuration commands
-  nd                 Configure IPv6 ND
-  neighbor           Neighbor
-  ospf               OSPF
-  pim                Configure Protocol Independent Multicast
-  port-map           Port to application mapping (PAM) configuration commands
-  prefix-list        Build a prefix list
-  radius             RADIUS configuration commands
-  rip                Configure ipv6 RIP settings
-  route              Configure static routes
-  router             Enable an IPV6 routing process
-  rsvp               Configure static RSVP information
-  source-route       Process packets with source routing header options
-  spd                Selective Packet Discard (SPD)
-  tacacs             TACACS configuration commands
-  traffic            Configure traffic parameters
-  unicast-routing    Enable unicast routing
-  wccp               Web-Cache Coordination Protocol IPv6 Commands
-
-R2(config)#int r e0/0-1
-R2(config-if-range)#so shut
-                       ^
-% Invalid input detected at '^' marker.
-
-R2(config-if-range)#~nso shut
-                    ^
-% Invalid input detected at '^' marker.
-
-R2(config-if-range)#no shut  
-R2(config-if-range)#end
-R2#
-R2#
-*Dec 28 16:25:36.842: %LINK-3-UPDOWN: Interface Ethernet0/0, changed state to up
-*Dec 28 16:25:36.842: %LINK-3-UPDOWN: Interface Ethernet0/1, changed state to up
-R2#
-*Dec 28 16:25:36.843: %SYS-5-CONFIG_I: Configured from console by console
-*Dec 28 16:25:37.846: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/0, changed state to up
-*Dec 28 16:25:37.846: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/1, changed state to up
-R2#ping 2001:db8:acad:2::2
-Type escape sequence to abort.
-Sending 5, 100-byte ICMP Echos to 2001:DB8:ACAD:2::2, timeout is 2 seconds:
-!!!!!
-Success rate is 100 percent (5/5), round-trip min/avg/max = 4/4/4 ms
-~~~
-
-### Проверка назначения адреса SLAAC от R1
-
-![](PC-A.png)
-
-### Настройка и проверка сервера DHCPv6 без сохранения на R1
-![](PC-A-1.png)
-#### Настройте R1 для предоставления DHCPv6 без состояния для PC-A
-~~~
-1(config)#
-R1(config)#ipv dh
-R1(config)#ipv dhcp poo R1-STATELESS
-R1(config-dhcpv6)#dns
-R1(config-dhcpv6)#dns-server 2001:db8:acad::254
-R1(config-dhcpv6)#dom
-R1(config-dhcpv6)#domain-name STATELESS.com
-R1(config-dhcpv6)#int e0/1
-R1(config-if)#opv nd ot
-R1(config-if)#opv nd ot?
-% Unrecognized command
-R1(config-if)#ipv nd o 
-R1(config-if)#ipv nd other-config-flag 
-R1(config-if)#ipv dh
-R1(config-if)#ipv dhcp se
-R1(config-if)#ipv dhcp server R1-STATELESS
-R1(config-if)#end
-R1#
-R1#c
-*Dec 28 16:36:00.995: %SYS-5-CONFIG_I: Configured from console by console
-R1#cop ru st
-Destination filename [startup-config]? 
-Building configuration...
-[OK]
-~~~
-
-
-### Настройка и проверка состояния DHCPv6 сервера на R1
-
-#### R1
-~~~
+R1(config-subif)#encapsulation dot1Q 100     
+R1(config-subif)#ip address 10.0.100.1 255.255.255.192
+R1(config-subif)#int e0/1.200                         
+R1(config-subif)#encapsulation dot1Q 200              
+R1(config-subif)#ip address 10.0.200.1 255.255.255.224
+R1(config-subif)#int e0/1.1000                        
+R1(config-subif)#encapsulation dot1Q 1000             
+R1(config-subif)#int e0/1.100                         
+R1(config-subif)#?
+Interface configuration commands:
+  aaa              Authentication, Authorization and Accounting.
+  arp              Set arp type (arpa, probe, snap), timeout, log options or
+                   packet priority
+  backup           Modify backup parameters
+  bandwidth        Set bandwidth informational parameter
+  bfd              BFD interface configuration commands
+  bgp-policy       Apply policy propagated by bgp community string
+  bridge-group     Transparent bridging interface parameters
+  cdp              CDP interface subcommands
+  clns             CLNS interface subcommands
+  crypto           Encryption/Decryption commands
+  cts              Configure Cisco Trusted Security
+  cws              Configure Cloud Web Security
+  decnet           Interface DECnet config commands
+  default          Set a command to its defaults
+  delay            Specify interface throughput delay
+  description      Interface specific description
+  dlsw             DLSw interface subcommands
+  dspu             Down Stream PU
+  encapsulation    Set encapsulation type for an interface
+  eou              EAPoUDP Interface Configuration Commands
+  ethernet         Ethernet interface parameters
+  exit             Exit from interface configuration mode
+  fhrp             Configure FHRP
+  flow-sampler     Attach flow sampler to the interface
+  fras             DLC Switch Interface Command
+  glbp             Gateway Load Balancing Protocol interface commands
+  h323-gateway     Configure H323 Gateway
+  ip               Interface Internet Protocol config commands
+  ipv6             IPv6 interface subcommands
+  isis             IS-IS commands
+  iso-igrp         ISO-IGRP interface subcommands
+  keepalive        Enable keepalive
+  lat              LAT commands
+  lisp             Locator/ID Separation Protocol
+  llc2             LLC2 Interface Subcommands
+  lldp             LLDP interface subcommands
+  logging          Configure logging for interface
+  mace             Measurement Aggregation and Correlation Engine
+  mpls             Configure MPLS interface parameters
+  mtu              Set the interface Maximum Transmission Unit (MTU)
+  nat64            NAT64 interface commands
+  netbios          Use a defined NETBIOS access list or enable name-caching
+  no               Negate a command or set its defaults
+          
+*Dec 29 18:16:09.535: %SYS-5-CONFIG_I: Configured from console by console
+R1#en          
 R1#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
-R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#
-R1(config)#ipv dh poo R2-STATEFUL
-R1(config-dhcpv6)#add
-R1(config-dhcpv6)#address pr
-R1(config-dhcpv6)#address prefix 2001:db8:acad:3:aaa::/80
-R1(config-dhcpv6)#dns 
-R1(config-dhcpv6)#dns-server 2001:db8:acad::254
-R1(config-dhcpv6)#dom
-R1(config-dhcpv6)#domain-name STATEFUL.com
-R1(config-dhcpv6)#int e0/0
-R1(config-if)#ipv dh
-R1(config-if)#ipv dhcp ser
-R1(config-if)#ipv dhcp server R2-STATEFUL
-R1(config-if)#end
+R1(config)#int e0/1.100 
+R1(config-subif)#description clients
+R1(config-subif)#int e0/1.200                         
+R1(config-subif)#description managers
+R1(config-subif)#int e0/1.1000           
+R1(config-subif)#description native  
+R1(config-subif)#int e0/1.1000     
+R1(config-subif)#no sh
+R1(config-subif)#int e0/1.200        
+R1(config-subif)#no shu
+R1(config-subif)#int e0/1.100        
+R1(config-subif)#no shu
+R1(config-subif)#
+R1(config-subif)#
+R1(config-subif)#end
+R1#sh 
+*Dec 29 18:17:53.596: %SYS-5-CONFIG_I: Configured from console by console
+R1#sh int
+R1#sh interfaces ?
+  Async              Async interface
+  Auto-Template      Auto-Template interface
+  BVI                Bridge-Group Virtual Interface
+  CDMA-Ix            CDMA Ix interface
+  CTunnel            CTunnel interface
+  Dialer             Dialer interface
+  Ethernet           IEEE 802.3
+  GMPLS              MPLS interface
+  LISP               Locator/ID Separation Protocol Virtual Interface
+  LongReachEthernet  Long-Reach Ethernet interface
+  Loopback           Loopback interface
+  Lspvif             LSP virtual interface
+  MFR                Multilink Frame Relay bundle interface
+  Multilink          Multilink-group interface
+  Null               Null interface
+  Tunnel             Tunnel interface
+  Vif                PGM Multicast Host interface
+  Virtual-PPP        Virtual PPP interface
+  Virtual-Template   Virtual Template interface
+  Virtual-TokenRing  Virtual TokenRing
+  accounting         Show interface accounting
+  counters           Show interface counters
+  crb                Show interface routing/bridging info
+  dampening          Show interface dampening info
+  description        Show interface description
+  history            Show interface history
+  irb                Show interface routing/bridging info
+  mac-accounting     Show interface MAC accounting info
+  mpls-exp           Show interface MPLS experimental accounting info
+  precedence         Show interface precedence accounting info
+  rate-limit         Show interface rate-limit info
+  stats              Show interface packets & octets, in & out, by switching
+                     path
+  summary            Show interface summary
+  switching          Show interface switching
+  vmi                Virtual Multipoint Interface
+  |                  Output modifiers
+  <cr>
+
+R1#sh interfaces sum
+
+ *: interface is up
+ IHQ: pkts in input hold queue     IQD: pkts dropped from input queue
+ OHQ: pkts in output hold queue    OQD: pkts dropped from output queue
+ RXBS: rx rate (bits/sec)          RXPS: rx rate (pkts/sec)
+ TXBS: tx rate (bits/sec)          TXPS: tx rate (pkts/sec)
+ TRTL: throttle count
+
+  Interface                   IHQ       IQD       OHQ       OQD      RXBS      RXPS      TXBS      TXPS      TRTL
+-----------------------------------------------------------------------------------------------------------------
+  Ethernet0/0                   0         0         0         0         0         0         0         0         0
+* Ethernet0/1                   0         0         0         0         0         0         0         0         0
+* Ethernet0/1.100               -         -         -         -         -         -         -         -         -
+* Ethernet0/1.200               -         -         -         -         -         -         -         -         -
+* Ethernet0/1.1000              -         -         -         -         -         -         -         -         -
+  Ethernet0/2                   0         0         0         0         0         0         0         0         0
+          
+  Interface                   IHQ       IQD       OHQ       OQD      RXBS      RXPS      TXBS      TXPS      TRTL
+-----------------------------------------------------------------------------------------------------------------
+  Ethernet0/3                   0         0         0         0         0         0         0         0         0
+NOTE:No separate counters are maintained for subinterfaces
+     Hence Details of subinterface are not shown
 R1#
-*Dec 28 17:06:38.378: %SYS-5-CONFIG_I: Configured from console by console
+R1#sh ip   
+R1#sh ip inte
+R1#sh ip interface ?
+  Async              Async interface
+  Auto-Template      Auto-Template interface
+  BVI                Bridge-Group Virtual Interface
+  CDMA-Ix            CDMA Ix interface
+  CTunnel            CTunnel interface
+  Dialer             Dialer interface
+  Ethernet           IEEE 802.3
+  GMPLS              MPLS interface
+  LISP               Locator/ID Separation Protocol Virtual Interface
+  LongReachEthernet  Long-Reach Ethernet interface
+  Loopback           Loopback interface
+  Lspvif             LSP virtual interface
+  MFR                Multilink Frame Relay bundle interface
+  Multilink          Multilink-group interface
+  Null               Null interface
+  Tunnel             Tunnel interface
+  Vif                PGM Multicast Host interface
+  Virtual-PPP        Virtual PPP interface
+  Virtual-Template   Virtual Template interface
+  Virtual-TokenRing  Virtual TokenRing
+  brief              Brief summary of IP status and configuration
+  vmi                Virtual Multipoint Interface
+
+R1#sh ip interface brie
+Interface                  IP-Address      OK? Method Status                Protocol
+Ethernet0/0                unassigned      YES unset  administratively down down    
+Ethernet0/1                unassigned      YES unset  up                    up      
+Ethernet0/1.100            10.0.100.1      YES manual up                    up      
+Ethernet0/1.200            10.0.200.1      YES manual up                    up      
+Ethernet0/1.1000           unassigned      YES unset  up                    up      
+Ethernet0/2                unassigned      YES unset  administratively down down    
+Ethernet0/3                unassigned      YES unset  administratively down down    
+R1#
+*Dec 29 18:20:43.276: %SYS-5-CONFIG_I: Configured from console by console
+R1#
+R1#
+R1#
 R1#cop ru st
 Destination filename [startup-config]? 
 Building configuration...
 [OK]
+R1#
 ~~~
-
-### Настройка и проверка DHCPv6 Relay на R2
-
-![](PC-B.png)
-
-#### Настройте R2 в качестве агента DHCP-ретрансляции для локальной сети на G0/1.
 #### R2
 ~~~
-R2#
-R2#
-R2#
-R2#conf t
-Enter configuration commands, one per line.  End with CNTL/Z.
-R2(config)#
-R2(config)#
-R2(config)#
-R2(config)#
-R2(config)#
-R2(config)#int e0/1
-R2(config-if)#ipv nd mana
-R2(config-if)#ipv nd managed-config-flag 
-R2(config-if)#ipv dh
-R2(config-if)#ipv dhcp re
-R2(config-if)#ipv dhcp relay de
-R2(config-if)#ipv dhcp relay destination 2001:db8:acad:2::1 e0/0
-R2(config-if)#end
-*Dec 28 19:33:32.434: %SYS-5-CONFIG_I: Configured from console by console
-R2#cop ru st
-Destination filename [startup-config]? 
-Building configuration...
-[OK]
+
+
+~~~
+
 R2#
 
 ~~~
