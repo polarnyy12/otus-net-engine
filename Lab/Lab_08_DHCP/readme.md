@@ -9,12 +9,12 @@
 
 | Устройство   | Интерфейс   | IP-адрес              | Маска подсети         | Шлюз по умолчанию |
 |-------------:|:------------|----------------------:|----------------------:|------------------:|
-| R1           | e0/0        | 10.0.0.1              | 255.255.255.252       |                   | 
+| R1           | e0/0        | 10.0.0.1              | 255.255.255.252       | 10.0.0.2          | 
 |              | e0/1        |                       |                       |                   | 
 |              | e0/1.100    | 10.0.100.1            | 255.255.255.192       |                   | 
 |              | e0/1.200    | 10.0.200.1            | 255.255.255.224       |                   | 
 |              | e0/1.1000   |                       |                       |                   |
-| R2           | e0/0        | 10.0.0.2              | 255.255.255.252       |                   | 
+| R2           | e0/0        | 10.0.0.2              | 255.255.255.252       | 10.0.0.1          | 
 |              | e0/1        | 10.0.1.1              | 255.255.255.240       |                   |
 | S1           | VLAN 200    | 10.0.200.2            | 255.255.255.224       | 10.0.200.1        |
 | S2           | VLAN 1      |                       |                       |                   |
@@ -39,8 +39,12 @@
 
 
 ##  Создание сети и настройка основных параметров устройства
+
+
 ### Произведите базовую настройку маршрутизаторов
-#### R1
+
+
+#### R1:
 ~~~
 Router>
 Router>en
@@ -138,7 +142,7 @@ Building configuration...
 R1#
 ~~~
 
-#### R2
+#### R2:
 ~~~
 Router>
 Router>
@@ -202,7 +206,8 @@ R2#
 
 
 ### Настройка маршрутизации между сетями VLAN на маршрутизаторе R1
-#### R1
+
+#### R1:
 ~~~
 R1>en
 Password: 
@@ -492,15 +497,97 @@ Building configuration...
 [OK]
 R1#
 ~~~
-#### R2
+### Настройте G0/1 на R2, затем G0/0/0 и статическую маршрутизацию для обоих маршрутизаторов
+
+#### R1:
+~~~
+R1#ping 10.0.0.2
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.2, timeout is 2 seconds:
+.!!!!
+Success rate is 80 percent (4/5), round-trip min/avg/max = 1/1/1 ms
+R1#ping 10.0.0.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 4/4/4 ms
+R1#ping 10.0.1.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.1.1, timeout is 2 seconds:
+.....
+Success rate is 0 percent (0/5)
+R1#conf t       
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#ip ro
+R1(config)#ip rout?
+route  routing  
+R1(config)#ip route 0.0.0.0 0.0.0.0  10.0.0.2        
+R1(config)#end
+R1#
+R1#ping 10.0.0.1
+*Dec 29 18:47:45.076: %SYS-5-CONFIG_I: Configured from console by console
+R1#ping 10.0.0.2
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+R1#ping 10.0.0.2
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.0.2, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+R1#                                  
+R1#
+R1#end
+Translating "end"
+
+Translating "end"
+
+% Bad IP address or host name
+% Unknown command or computer name, or unable to find computer address
+R1#cop run st
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+R1#
+R1#
+R1#ping 10.0.1.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 10.0.1.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/1/1 ms
+R1#
+
 ~~~
 
-
+#### R2:
 ~~~
-
+R2>
+R2>
+R2>en
+Password: 
 R2#
+R2#
+R2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#int e0/1
+R2(config-if)#ip add 10.0.1.1 255.255.255.240
+R2(config-if)#
+R2(config-if)#int e0/0                       
+R2(config-if)#ip add 10.0.0.2 255.255.255.252
+R2(config)#ip route 0.0.0.0 0.0.0.0 10.0.0.1
+R2(config)#
+~~~
+
+### Настройте базовые параметры каждого коммутатора
+#### S1:
+~~~
 
 ~~~
-### Попытка получить адрес IPv6 из DHCPv6 на PC-B
-![](PC-B-1.png)   
+
+
+#### S2:
+~~~
+
+~~~
 
