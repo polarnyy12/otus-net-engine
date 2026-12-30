@@ -570,7 +570,7 @@ R2#
 R2#
 R2#conf t
 Enter configuration commands, one per line.  End with CNTL/Z.
-R2(config)#int e0/1
+R2(config)#int e0/3
 R2(config-if)#ip add 10.0.1.1 255.255.255.240
 R2(config-if)#
 R2(config-if)#int e0/0                       
@@ -1277,3 +1277,264 @@ VLAN Name                             Status    Ports
 1005 trnet-default                    act/unsup 
 S1#
 ~~~
+
+## Настройка и проверка двух серверов DHCPv4 на R1
+
+~~~
+R1#
+R1(config)#
+R1(config)#
+R1(config)#ip dh
+R1(config)#ip dhcp ex
+R1(config)#ip dhcp excluded-address 10.0.100.1 10.0.100.5
+R1(config)#ip d
+R1(config)#ip dh
+R1(config)#ip dhcp poo 
+R1(config)#ip dhcp pool r1-clients
+R1(dhcp-config)#net
+R1(dhcp-config)#net?
+netbios-name-server  netbios-node-type  network  
+
+R1(dhcp-config)#netw
+R1(dhcp-config)#network 10.0.100.0 255.255.255.192
+R1(dhcp-config)#def
+R1(dhcp-config)#default-router 10.0.100.1
+R1(dhcp-config)#dom
+R1(dhcp-config)#domain-name CCNA-lab.com
+R1(dhcp-config)#le
+R1(dhcp-config)#lease 2 12 30
+R1(dhcp-config)#end
+R1#c
+*Dec 30 18:10:29.640: %SYS-5-CONFIG_I: Configured from console by console
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#ip dhcp pool r1-manager           
+R1(dhcp-config)#no ip dhcp pool r1-clients                     
+R1(config)#ip dhcp excluded-address 10.0.200.1 10.0.200.5
+R1(config)#ip dhcp pool r1-manager                       
+R1(dhcp-config)#network 10.0.200.0 255.255.255.224            
+R1(dhcp-config)#default-router 10.0.200.1                     
+R1(dhcp-config)#dom
+R1(dhcp-config)#domain-name CCNA-lab.com
+R1(dhcp-config)#end
+R1#
+*Dec 30 18:13:51.893: %SYS-5-CONFIG_I: Configured from console by console
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#ip dhcp pool r1-manager           
+R1(dhcp-config)#lease 2 12 30                                 
+R1(dhcp-config)#end
+R1#
+R1#
+*Dec 30 18:14:18.135: %SYS-5-CONFIG_I: Configured from console by console
+R1#cop ru st
+Destination filename [startup-config]? 
+Building configuration...
+[OK]
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#ip dhcp excluded-address 10.0.1.1 10.0.1.5    
+R1(config)#ip dh
+R1(config)#ip dhcp poo
+R1(config)#ip dhcp pool R2-clients-lan
+R1(dhcp-config)#net
+R1(dhcp-config)#netw
+R1(dhcp-config)#network 10.0.1.0 255.255.255.240
+R1(dhcp-config)#default-router 10.0.1.1                   
+R1(dhcp-config)#dom
+R1(dhcp-config)#domain-name CCNA-lab.com
+R1(dhcp-config)#l
+R1(dhcp-config)#lease 2 12 30
+R1(dhcp-config)#end
+R1#
+R1#
+R1#wr 
+*Dec 30 18:17:06.881: %SYS-5-CONFIG_I: Configured from console by console
+R1#wr mem
+Building configuration...
+[OK]
+R1#
+R1#
+R1#
+R1#sh ip dh 
+R1#sh ip dhcp po
+
+Pool r1-manager :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 30
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 10.0.200.1           10.0.200.1       - 10.0.200.30       0
+
+Pool R2-clients-lan :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 14
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 10.0.1.1             10.0.1.1         - 10.0.1.14         0
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#noip dhcp pool r1-manager                 
+             ^
+% Invalid input detected at '^' marker.
+
+R1(config)#no ip dhcp pool r1-manager
+R1(config)#end
+R1#
+R1#sh ip dhcp po
+*Dec 30 18:19:28.671: %SYS-5-CONFIG_I: Configured from console by console
+R1#sh ip dhcp po
+
+Pool R2-clients-lan :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 14
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 10.0.1.1             10.0.1.1         - 10.0.1.14         0
+R1#
+R1#
+R1#
+R1#
+R1#
+R1#
+R1#
+R1#
+R1#
+R1#
+R1#
+R1#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R1(config)#
+R1(config)#
+R1(config)#
+R1(config)#ip d
+R1(config)#ip dh
+R1(config)#ip dhcp e
+R1(config)#ip dhcp excluded-address 10.0.100.1 10.0.100.5
+R1(config)#ip dh
+R1(config)#ip dhcp poo R1-clients
+R1(dhcp-config)#net
+R1(dhcp-config)#netw
+R1(dhcp-config)#network 10.0.100.0 255.255.255.192
+R1(dhcp-config)#de
+R1(dhcp-config)#default-router 10.0.100.1
+R1(dhcp-config)#dom
+R1(dhcp-config)#domain-name CCNA-lab.com
+R1(dhcp-config)#end
+R1#
+R1#wr me
+*Dec 30 18:21:28.217: %SYS-5-CONFIG_I: Configured from console by console
+R1#wr mem
+Building configuration...
+[OK]
+R1#
+R1#
+R1#sh ip dhcp po
+
+Pool R2-clients-lan :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 14
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 10.0.1.1             10.0.1.1         - 10.0.1.14         0
+
+Pool R1-clients :
+ Utilization mark (high/low)    : 100 / 0
+ Subnet size (first/next)       : 0 / 0 
+ Total addresses                : 62
+ Leased addresses               : 0
+ Pending event                  : none
+ 1 subnet is currently in the pool :
+ Current index        IP address range                    Leased addresses
+ 10.0.100.1           10.0.100.1       - 10.0.100.62       0
+R1#
+~~~
+
+![](PC-A.png)
+
+## Настройка и проверка DHCP-ретрансляции на R2
+### R2
+~~~
+ WARNING: Unauthorized access is prohibited! 
+
+User Access Verification
+
+Password: 
+R2>en
+Password: 
+R2#
+R2#
+R2#
+R2#
+R2#ip he
+R2#ip he?
+% Unrecognized command
+R2#conf t
+Enter configuration commands, one per line.  End with CNTL/Z.
+R2(config)#
+R2(config)#
+R2(config)#ip he
+R2(config)#ip he?
+% Unrecognized command
+R2(config)#int e0/1
+R2(config-if)#int e0/3
+R2(config-if)#
+R2(config-if)#
+R2(config-if)#ip he
+R2(config-if)#ip helpe
+R2(config-if)#ip helper-address ?
+  A.B.C.D  IP destination address
+  global   Helper-address is global
+  vrf      VRF name for helper-address (if different from interface VRF)
+
+R2(config-if)#ip helper-address 10.0.0.1
+R2(config-if)#end
+R2#
+R2#
+R2#wr 
+*Dec 30 18:28:43.376: %SYS-5-CONFIG_I: Configured from console by console
+R2#wr mem
+Building configuration...
+[OK]
+R2#
+~~~
+
+![](PC-B.png)
+
+
+### R1
+
+~~~
+ WARNING: Unauthorized access is prohibited! 
+
+User Access Verification
+
+Password: 
+R1>en
+Password: 
+R1#sh ip dh
+R1#sh ip dhcp bi
+R1#sh ip dhcp binding 
+Bindings from all pools not associated with VRF:
+IP address          Client-ID/     Lease expiration        Type
+    Hardware address/
+    User name
+10.0.1.6            0100.5000.0006.00       Jan 02 2027 10:21 AM    Automatic
+10.0.100.6          0050.0000.0500          Dec 31 2026 09:24 PM    Automatic
+R1#
+R1#
+R1#
+~~~
+
